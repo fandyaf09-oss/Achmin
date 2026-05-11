@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#40137c">
+    <meta name="description" content="Professional Football Match Fixtures - Live Scores, Upcoming Matches, Results">
+    
+    <title>Football Match Fixtures | Live Scores & Schedule</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #40137c;
+            --primary-light: #5b1fb0;
+            --primary-dark: #2d0b56;
+            --accent: #931800;
+            --bg: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a25;
+            --bg-card-hover: #222230;
+            --text: #e8e8f0;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            --border: rgba(255,255,255,0.06);
+            --border-hover: rgba(255,255,255,0.12);
+            --shadow: 0 4px 24px rgba(0,0,0,0.3);
+            --shadow-hover: 0 8px 40px rgba(64,19,124,0.2);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(ellipse at 20% 50%, rgba(64,19,124,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(147,24,0,0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(64,19,124,0.06) 0%, transparent 50%);
+        }
+        
+        /* Header */
+        .site-header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .brand-text h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #fff;
+        }
+        
+        .brand-text span {
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(208,0,0,0.2);
+            border: 1px solid rgba(208,0,0,0.3);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ff6b6b;
+        }
+        
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #ff4444;
+            border-radius: 50%;
+            animation: live-pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes live-pulse {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,68,68,0.6); }
+            50% { opacity: 0.6; box-shadow: 0 0 0 8px rgba(255,68,68,0); }
+        }
+        
+        .match-count {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+            font-weight: 500;
+        }
+        
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 24px;
+        }
+        
+        /* Tournament Sections */
+        .tournament-section {
+            margin-bottom: 40px;
+        }
+        
+        .tournament-header {
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .tournament-header::before {
+            content: '';
+            width: 4px;
+            height: 28px;
+            background: var(--primary-light);
+            border-radius: 2px;
+        }
+        
+        .tournament-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.3px;
+        }
+        
+        /* Match Grid */
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 16px;
+        }
+        
+        /* Match Card */
+        .match-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all var(--transition);
+            position: relative;
+        }
+        
+        .match-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-light), var(--accent));
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+        
+        .match-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .match-card:hover::before {
+            opacity: 1;
+        }
+        
+        .match-card-inner {
+            padding: 20px;
+        }
+        
+        .match-teams {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        
+        /* Team Styles */
+        .team {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .team-logo-container {
+            width: 68px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+            padding: 8px;
+            transition: all var(--transition);
+        }
+        
+        .match-card:hover .team-logo-container {
+            background: rgba(255,255,255,0.06);
+            transform: scale(1.05);
+        }
+        
+        .team-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+            transition: filter var(--transition);
+        }
+        
+        .match-card:hover .team-logo {
+            filter: drop-shadow(0 4px 16px rgba(0,0,0,0.5));
+        }
+        
+        .team-name {
+            font-size: 13px;
+            font-weight: 600;
+            text-align: center;
+            color: var(--text);
+            line-height: 1.2;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            transition: color var(--transition);
+        }
+        
+        .match-card:hover .team-name {
+            color: #fff;
+        }
+        
+        /* Match Info Center */
+        .match-info-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 0 0 auto;
+            min-width: 120px;
+        }
+        
+        .match-time-status {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        
+        .status-badge.live-pulse {
+            animation: badge-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes badge-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(208,0,0,0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(208,0,0,0); }
+        }
+        
+        .match-time {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .match-score {
+            font-size: 28px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: -1px;
+        }
+        
+        .score-home, .score-away {
+            min-width: 28px;
+            text-align: center;
+        }
+        
+        .score-separator {
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        
+        .match-tournament {
+            text-align: center;
+        }
+        
+        .tournament-name {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Footer */
+        .site-footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .footer-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        
+        .footer-text a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+            
+            .matches-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .match-card-inner {
+                padding: 14px;
+            }
+            
+            .team-logo-container {
+                width: 52px;
+                height: 52px;
+            }
+            
+            .match-score {
+                font-size: 24px;
+            }
+            
+            .team-name {
+                font-size: 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 16px 12px;
+            }
+            
+            .match-teams {
+                gap: 8px;
+            }
+            
+            .match-info-center {
+                min-width: 90px;
+            }
+            
+            .team-logo-container {
+                width: 44px;
+                height: 44px;
+            }
+            
+            .match-score {
+                font-size: 20px;
+            }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-light);
+        }
+        
+        /* Data freshness indicator */
+        .last-updated {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        
+        .refresh-btn {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: var(--text);
+            padding: 8px 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all var(--transition);
+            font-family: inherit;
+        }
+        
+        .refresh-btn:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-content">
+            <div class="header-brand">
+                <div class="brand-icon">⚽</div>
+                <div class="brand-text">
+                    <h1>Match Fixtures</h1>
+                    <span>Live Scores & Schedule</span>
+                </div>
+            </div>
+            <div class="header-meta">
+                <div class="live-indicator">
+                    <div class="live-dot"></div>
+                    <span>LIVE SCORES</span>
+                </div>
+                <span class="match-count">24 Matches</span>
+                <span class="last-updated">Updated: 2026-05-10 01:53</span>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        
+            <div class="tournament-section">
+                <div class="tournament-header">
+                    <h2 class="tournament-title">الدوري الإيطالي</h2>
+                </div>
+                <div class="matches-grid">
+                    
+        <div class="match-card" data-match-id="m-21963">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d987d98ad984d8a7d8b3-d981d98ad8b1d988d986d8a7-1.webp" 
+                                 alt="هيلاس فيرونا" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">هيلاس فيرونا</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">11:30</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الإيطالي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d983d988d985d988-1.webp" 
+                                 alt="كومو" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">كومو</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-21971">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d981d98ad988d8b1d986d8aad98ad986d8a7-1.webp" 
+                                 alt="فيورنتينا" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">فيورنتينا</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">14:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الإيطالي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8acd986d988d989-1.webp" 
+                                 alt="جنوى" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">جنوى</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-21999">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a8d8a7d8b1d985d8a7-1.webp" 
+                                 alt="بارما" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">بارما</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">17:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الإيطالي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8b1d988d985d8a7-1.webp" 
+                                 alt="روما" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">روما</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-22031">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d985d98ad984d8a7d986-1.webp" 
+                                 alt="ميلان" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">ميلان</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">19:45</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الإيطالي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a3d8aad8a7d984d8a7d986d8aad8a7-1.webp" 
+                                 alt="أتالانتا" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">أتالانتا</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+                </div>
+            </div>
+            
+
+            <div class="tournament-section">
+                <div class="tournament-header">
+                    <h2 class="tournament-title">الدوري الإسباني</h2>
+                </div>
+                <div class="matches-grid">
+                    
+        <div class="match-card" data-match-id="m-21967">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8b1d98ad8a7d984-d985d8a7d98ad988d8b1d983d8a7.webp" 
+                                 alt="ريال مايوركا" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">ريال مايوركا</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">13:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الإسباني</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d981d98ad8a7d8b1d98ad8a7d984-1.webp" 
+                                 alt="فياريال" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">فياريال</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-21987">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a3d8aad984d8aad98ad983-d8a8d984d8a8d8a7d988-1.webp" 
+                                 alt="أتلتيك بلباو" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">أتلتيك بلباو</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">15:15</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الإسباني</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d981d8a7d984d986d8b3d98ad8a7-1.webp" 
+                                 alt="فالنسيا" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">فالنسيا</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-22011">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8b1d98ad8a7d984-d8a3d988d981d98ad98ad8afd988-1.webp" 
+                                 alt="ريال أوفييدو" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">ريال أوفييدو</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">17:30</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الإسباني</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8aed98ad8aad8a7d981d98a-1.webp" 
+                                 alt="خيتافي" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">خيتافي</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-22051">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a8d8b1d8b4d984d988d986d8a9-1.webp" 
+                                 alt="برشلونة" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">برشلونة</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">20:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الإسباني</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8b1d98ad8a7d984-d985d8afd8b1d98ad8af-1.webp" 
+                                 alt="ريال مدريد" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">ريال مدريد</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+                </div>
+            </div>
+            
+
+            <div class="tournament-section">
+                <div class="tournament-header">
+                    <h2 class="tournament-title">الدوري الإنجليزي</h2>
+                </div>
+                <div class="matches-grid">
+                    
+        <div class="match-card" data-match-id="m-21975">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d986d988d8aad986d8acd987d8a7d985-d981d988d8b1d8b3d8aa-2.webp" 
+                                 alt="نوتنجهام فورست" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">نوتنجهام فورست</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">14:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الإنجليزي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d986d98ad988d983d8a7d8b3d984-d98ad988d986d8a7d98ad8aad8af-1.webp" 
+                                 alt="نيوكاسل يونايتد" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">نيوكاسل يونايتد</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-21979">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d983d8b1d98ad8b3d8aad8a7d984-d8a8d8a7d984d8a7d8b3-2.webp" 
+                                 alt="كريستال بالاس" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">كريستال بالاس</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">14:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الإنجليزي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a5d98ad981d8b1d8aad988d986-1.webp" 
+                                 alt="إيفرتون" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">إيفرتون</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-21983">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a8d98ad8b1d986d984d98a.webp" 
+                                 alt="بيرنلي" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">بيرنلي</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">14:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الإنجليزي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a3d8b3d8aad988d986-d981d98ad984d8a7-2.webp" 
+                                 alt="أستون فيلا" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">أستون فيلا</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-21995">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d988d8b3d8aa-d987d8a7d985-d98ad988d986d8a7d98ad8aad8af-1.webp" 
+                                 alt="وست هام يونايتد" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">وست هام يونايتد</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">16:30</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الإنجليزي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a3d8b1d8b3d986d8a7d984-4.webp" 
+                                 alt="أرسنال" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">أرسنال</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+                </div>
+            </div>
+            
+
+            <div class="tournament-section">
+                <div class="tournament-header">
+                    <h2 class="tournament-title">الرابطة التونسية المحترفة الأولى</h2>
+                </div>
+                <div class="matches-grid">
+                    
+        <div class="match-card" data-match-id="m-21991">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a7d984d8aad8b1d8acd98a-1.webp" 
+                                 alt="الترجي" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">الترجي</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">16:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الرابطة التونسية المحترفة الأولى</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a7d984d986d8a7d8afd98a-d8a7d984d8a3d981d8b1d98ad982d98a-1.webp" 
+                                 alt="النادي الأفريقي" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">النادي الأفريقي</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+                </div>
+            </div>
+            
+
+            <div class="tournament-section">
+                <div class="tournament-header">
+                    <h2 class="tournament-title">الدوري المغربي</h2>
+                </div>
+                <div class="matches-grid">
+                    
+        <div class="match-card" data-match-id="m-22003">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a7d8aad8add8a7d8af-d8b7d986d8acd8a9-3.webp" 
+                                 alt="اتحاد طنجة" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">اتحاد طنجة</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">17:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري المغربي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a7d984d8afd981d8a7d8b9-d8a7d984d8add8b3d986d98a-d8a7d984d8acd8afd98ad8afd98a-2.webp" 
+                                 alt="الدفاع الحسني الجديدي" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">الدفاع الحسني الجديدي</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-22019">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a7d984d986d8a7d8afd98a-d8a7d984d985d983d986d8a7d8b3d98a-3.webp" 
+                                 alt="النادي المكناسي" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">النادي المكناسي</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">19:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري المغربي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d986d987d8b6d8a9-d8a8d8b1d983d8a7d986-2.webp" 
+                                 alt="نهضة بركان" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">نهضة بركان</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-22023">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a7d8aad8add8a7d8af-d8aad988d8a7d8b1d983d8a9-2.webp" 
+                                 alt="اتحاد تواركة" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">اتحاد تواركة</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">19:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري المغربي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a7d984d985d8bad8b1d8a8-d8a7d984d981d8a7d8b3d98a-3.webp" 
+                                 alt="المغرب الفاسي" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">المغرب الفاسي</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-22055">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8add8b3d986d98ad8a9-d8a3d983d8a7d8afd98ad8b1-2.webp" 
+                                 alt="حسنية أكادير" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">حسنية أكادير</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">21:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري المغربي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a7d984d8acd98ad8b4-d8a7d984d985d984d983d98a-2.webp" 
+                                 alt="الجيش الملكي" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">الجيش الملكي</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+                </div>
+            </div>
+            
+
+            <div class="tournament-section">
+                <div class="tournament-header">
+                    <h2 class="tournament-title">الدوري السعودي</h2>
+                </div>
+                <div class="matches-grid">
+                    
+        <div class="match-card" data-match-id="m-22007">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a7d984d8b1d98ad8a7d8b6.webp" 
+                                 alt="الرياض" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">الرياض</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">17:05</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري السعودي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a7d984d981d8aad8ad-2.webp" 
+                                 alt="الفتح" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">الفتح</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-22015">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a7d984d8a7d8aad8add8a7d8af-1.webp" 
+                                 alt="الاتحاد" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">الاتحاد</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">19:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري السعودي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8b6d985d983.webp" 
+                                 alt="ضمك" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">ضمك</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+                </div>
+            </div>
+            
+
+            <div class="tournament-section">
+                <div class="tournament-header">
+                    <h2 class="tournament-title">كأس مصر – النهائي</h2>
+                </div>
+                <div class="matches-grid">
+                    
+        <div class="match-card" data-match-id="m-22027">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a8d98ad8b1d8a7d985d98ad8afd8b2-2.webp" 
+                                 alt="بيراميدز" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">بيراميدز</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">19:30</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">كأس مصر – النهائي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8b2d8af-2.webp" 
+                                 alt="زد" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">زد</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+                </div>
+            </div>
+            
+
+            <div class="tournament-section">
+                <div class="tournament-header">
+                    <h2 class="tournament-title">الدوري الفرنسي</h2>
+                </div>
+                <div class="matches-grid">
+                    
+        <div class="match-card" data-match-id="m-22035">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d985d988d986d8a7d983d988-1.webp" 
+                                 alt="موناكو" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">موناكو</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">20:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الفرنسي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d984d98ad984.webp" 
+                                 alt="ليل" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">ليل</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-22039">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a3d988d983d8b3d98ad8b1.webp" 
+                                 alt="أوكسير" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">أوكسير</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">20:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الفرنسي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d986d98ad8b3-1.webp" 
+                                 alt="نيس" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">نيس</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-22043">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d984d988-d8a2d981d8b1.webp" 
+                                 alt="لو آفر" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">لو آفر</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">20:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الفرنسي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a3d988d984d985d8a8d98ad983-d985d8a7d8b1d8b3d98ad984d98ad8a7-1.webp" 
+                                 alt="أولمبيك مارسيليا" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">أولمبيك مارسيليا</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="match-card" data-match-id="m-22047">
+            <div class="match-card-inner">
+                <div class="match-teams">
+                    <!-- Home Team -->
+                    <div class="team team-home">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a8d8a7d8b1d98ad8b3-d8b3d8a7d986-d8acd98ad8b1d985d8a7d986-3.webp" 
+                                 alt="باريس سان جيرمان" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">باريس سان جيرمان</span>
+                    </div>
+                    
+                    <!-- Match Info Center -->
+                    <div class="match-info-center">
+                        <div class="match-time-status">
+                            <span class="status-badge " style="background: linear-gradient(135deg, #0f6f37, #4CAF50); color: #fff;">
+            UPCOMING
+        </span>
+                            <span class="match-time">20:00</span>
+                        </div>
+                        <div class="match-score">
+                            <span class="score-home">0</span>
+                            <span class="score-separator">-</span>
+                            <span class="score-away">0</span>
+                        </div>
+                        <div class="match-tournament">
+                            <span class="tournament-name">الدوري الفرنسي</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Away Team -->
+                    <div class="team team-away">
+                        <div class="team-logo-container">
+                            <img src="https://www.siiiir.tv/wp-content/uploads/2026/05/d8a8d8b1d98ad8b3d8aa.webp" 
+                                 alt="بريست" 
+                                 class="team-logo"
+                                 onerror="this.style.display='none'"
+                                 loading="lazy">
+                        </div>
+                        <span class="team-name">بريست</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+                </div>
+            </div>
+            
+    </main>
+    
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p class="footer-text">
+            Data sourced from <a href="https://www.siiiir.tv" target="_blank" rel="noopener">Siiir TV</a> | 
+            Auto-generated at 2026-05-10 01:53:05 | 
+            Football Match Fixtures
+        </p>
+    </footer>
+</body>
+</html>
